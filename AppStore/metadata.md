@@ -60,7 +60,7 @@ desktop,hide,icons,clean,declutter,menu bar,screen share,presentation,recording,
 ## App Review Information
 
 - **Sign-in required:** No
-- **Contact:** Stephen Robles
+- **Contact:** Stephen Robles (the email is passed to `Tools/appstore.mjs` as `ASC_EMAIL`, not kept here)
 - **Notes:**
   Clean Desk is a menu bar utility (no Dock icon by default). After launching, click the grid icon in the menu
   bar and choose "Hide Desktop Icons", or press Control-Option-Command-D. A window at the desktop level then
