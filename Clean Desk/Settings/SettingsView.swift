@@ -50,6 +50,10 @@ struct SettingsView: View {
                 .disabled(!preferences.useCustomWallpaper)
             }
 
+            Section("Menu Bar") {
+                MenuBarIconPicker(selection: $preferences.menuBarIcon, isDesktopHidden: desktop.isDesktopHidden)
+            }
+
             Section("General") {
                 Toggle("Launch at login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, enabled in
@@ -130,5 +134,48 @@ private struct WallpaperThumbnail: View {
         .background(.quaternary)
         .clipShape(RoundedRectangle(cornerRadius: 5))
         .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(.separator))
+    }
+}
+
+/// A row of tiles, one per menu bar icon. Each tile previews the symbol for the current desktop state;
+/// the caption shows the pair so it is clear what the icon turns into.
+private struct MenuBarIconPicker: View {
+    @Binding var selection: MenuBarIcon
+    let isDesktopHidden: Bool
+
+    private let columns = Array(repeating: GridItem(.flexible(minimum: 28), spacing: 6), count: MenuBarIcon.allCases.count)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Icon")
+            LazyVGrid(columns: columns, alignment: .leading, spacing: 6) {
+                ForEach(MenuBarIcon.allCases) { icon in
+                    tile(icon)
+                }
+            }
+            Text("\(selection.name): \(Image(systemName: selection.shownSymbol)) while icons are showing, \(Image(systemName: selection.hiddenSymbol)) while the desktop is hidden.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func tile(_ icon: MenuBarIcon) -> some View {
+        let selected = icon == selection
+        return Button {
+            selection = icon
+        } label: {
+            Image(systemName: icon.symbol(hidden: isDesktopHidden))
+                .font(.system(size: 15, weight: .medium))
+                .frame(maxWidth: .infinity, minHeight: 30, maxHeight: 30)
+                .foregroundStyle(selected ? Color.accentColor : Color.primary)
+                .background(selected ? Color.accentColor.opacity(0.16) : Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 7))
+                .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(selected ? Color.accentColor : Color.clear, lineWidth: 1.5))
+                .contentShape(RoundedRectangle(cornerRadius: 7))
+        }
+        .buttonStyle(.plain)
+        .help(icon.name)
+        .accessibilityLabel(icon.name)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

@@ -6,6 +6,7 @@ import Observation
 final class Preferences {
     private enum Key {
         static let showDockIcon = "showDockIcon"
+        static let menuBarIcon = "menuBarIcon"
         static let useCustomWallpaper = "useCustomWallpaper"
         static let customWallpaperPath = "customWallpaperPath"
         static let customWallpaperBookmark = "customWallpaperBookmark"
@@ -18,6 +19,11 @@ final class Preferences {
     /// Show the app in the Dock as well as the menu bar. Off by default: it is a menu bar utility.
     var showDockIcon: Bool {
         didSet { defaults.set(showDockIcon, forKey: Key.showDockIcon) }
+    }
+
+    /// The pair of symbols shown in the menu bar.
+    var menuBarIcon: MenuBarIcon {
+        didSet { defaults.set(menuBarIcon.rawValue, forKey: Key.menuBarIcon) }
     }
 
     /// Swap in `customWallpaperURL` while the desktop is hidden, and put the previous wallpaper back after.
@@ -49,6 +55,7 @@ final class Preferences {
 
     init() {
         showDockIcon = defaults.bool(forKey: Key.showDockIcon)
+        menuBarIcon = defaults.string(forKey: Key.menuBarIcon).flatMap(MenuBarIcon.init(rawValue:)) ?? .standard
         useCustomWallpaper = defaults.bool(forKey: Key.useCustomWallpaper)
         originalWallpapers = defaults.dictionary(forKey: Key.originalWallpapers) as? [String: String] ?? [:]
         coverActive = defaults.bool(forKey: Key.coverActive)

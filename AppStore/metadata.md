@@ -1,6 +1,6 @@
 # Clean Desk — App Store listing
 
-Everything entered in App Store Connect for 1.0, kept here as the source of truth. Uploaded by
+Everything entered in App Store Connect for 1.1, kept here as the source of truth. Uploaded by
 `Tools/appstore.mjs` (metadata, screenshots, build attachment, submission).
 
 ## App Information
@@ -20,7 +20,10 @@ Everything entered in App Store Connect for 1.0, kept here as the source of trut
 - **Marketing URL:** https://beardfm.app/clean-desk/
 - **App privacy:** Data Not Collected
 
-## Version Information (1.0)
+## Version Information (1.1)
+
+**What's New (4000):**
+Choose your menu bar icon. Settings now has ten to pick from, including a desk lamp, an eye, a star and a plain dot. Each one changes while the desktop is hidden, so a glance at the menu bar still tells you where things stand.
 
 **Promotional text (170):**
 Hide every file, folder and disk on your desktop with one click or a keyboard shortcut, so only the wallpaper shows. Nothing is moved. Bring it back any time.
@@ -33,7 +36,7 @@ It's made for the moments when the desktop shouldn't be the star: sharing your s
 HOW IT WORKS
 • Click the icon in the menu bar and choose Hide Desktop Icons, or press ⌃⌥⌘D anywhere. Record a different shortcut in Settings if you prefer
 • While hidden, a clean backdrop covers the desktop icons on every display. Your files are untouched, and anything you save or drag to the desktop in the meantime is waiting there when you show it again
-• The menu bar icon turns into a sparkle while the desktop is hidden, so you always know where things stand
+• The menu bar icon changes while the desktop is hidden, so you always know where things stand
 • Choose Show Desktop Icons, or press the shortcut again, and the backdrop is gone
 
 A WALLPAPER JUST FOR HIDING
@@ -42,6 +45,7 @@ A WALLPAPER JUST FOR HIDING
 
 SET IT AND FORGET IT
 • Launch at login, so Clean Desk is in the menu bar from the moment your Mac starts
+• Choose the menu bar icon you like from ten designs, each with its own look for the hidden state
 • Keep it as a menu bar item only, or show it in the Dock too
 • Open cleandesk://hide, cleandesk://show or cleandesk://toggle from Shortcuts, a launcher or a script to control the desktop from your own automations
 
@@ -68,7 +72,8 @@ desktop,hide,icons,clean,declutter,menu bar,screen share,presentation,recording,
   so the desktop appears empty; ordinary windows, the Dock and the menu bar are unaffected. The menu bar icon
   becomes a sparkle while hidden. Choose "Show Desktop Icons" or press the shortcut again to remove the cover.
   Settings (Command-comma, or Settings… in the menu) has the shortcut recorder, the custom wallpaper option
-  (chosen through a standard Open panel), launch at login and the Dock icon switch. The app makes no network
+  (chosen through a standard Open panel), the menu bar icon picker (new in 1.1: ten built-in SF Symbol pairs;
+  the grid and sparkle pair stays the default), launch at login and the Dock icon switch. The app makes no network
   requests and collects no data.
 
 ## Screenshots

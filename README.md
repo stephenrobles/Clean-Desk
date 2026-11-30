@@ -11,6 +11,7 @@ drives) so only the wallpaper shows, and brings it all back with one click or a 
   and the previous wallpaper is restored when icons come back (per display, remembered across relaunches).
 - **Launch at login** (SMAppService).
 - **Show in Dock** toggle; the app is menu-bar-only by default.
+- **Menu bar icon** chosen in Settings from ten SF Symbol pairs (`MenuBarIcon`): one symbol while icons show, one while hidden.
 - **Sparkle updates** from `https://beardfm.app/clean-desk/appcast.xml`.
 
 Quitting the app shows the desktop again, so nobody is left with hidden files and no icon to recover them.
@@ -23,6 +24,7 @@ Logging out, restarting or shutting down leaves the desktop state alone.
 - `Clean Desk/Services/WallpaperController.swift` — swaps and restores wallpapers per display.
 - `Clean Desk/Services/Preferences.swift` — settings in UserDefaults.
 - `Clean Desk/Menu/StatusItemController.swift` — the menu bar item.
+- `Clean Desk/Menu/MenuBarIcon.swift` — the menu bar icon choices.
 - `Clean Desk/Settings/` — the Settings window (SwiftUI form in an AppKit window).
 - `Config/Info.plist` — Sparkle keys only; everything else is generated from build settings.
 - `Tools/release.sh` — Release build, Developer ID signing, notarization, DMG, and (with `--upload`) the

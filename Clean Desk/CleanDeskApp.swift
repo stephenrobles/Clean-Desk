@@ -24,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = makeMainMenu()
-        statusItemController = StatusItemController(desktop: desktop, updater: updater) { [weak self] in
+        statusItemController = StatusItemController(desktop: desktop, preferences: preferences, updater: updater) { [weak self] in
             self?.showSettings()
         }
         KeyboardShortcuts.onKeyUp(for: .toggleDesktop) { [weak self] in

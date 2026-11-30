@@ -1,16 +1,19 @@
 import AppKit
 import KeyboardShortcuts
 
-/// The menu bar icon and its menu. The icon reflects whether the desktop is currently hidden.
+/// The menu bar icon and its menu. The icon reflects whether the desktop is currently hidden, drawn
+/// with the pair of symbols chosen in Settings.
 final class StatusItemController: NSObject, NSMenuDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let desktop: DesktopController
+    private let preferences: Preferences
     private let updater: AppUpdater
     private let showSettings: () -> Void
     private let toggleItem = NSMenuItem()
 
-    init(desktop: DesktopController, updater: AppUpdater, showSettings: @escaping () -> Void) {
+    init(desktop: DesktopController, preferences: Preferences, updater: AppUpdater, showSettings: @escaping () -> Void) {
         self.desktop = desktop
+        self.preferences = preferences
         self.updater = updater
         self.showSettings = showSettings
         super.init()
@@ -43,15 +46,13 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     private func update() {
         let hidden = desktop.isDesktopHidden
         toggleItem.title = hidden ? "Show Desktop Icons" : "Hide Desktop Icons"
-        let symbol = hidden ? "sparkles" : "rectangle.grid.2x2"
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: hidden ? "Desktop hidden" : "Desktop shown")
-        image?.isTemplate = true
-        statusItem.button?.image = image
+        statusItem.button?.image = preferences.menuBarIcon.image(hidden: hidden)
     }
 
     private func observeState() {
         withObservationTracking {
             _ = desktop.isDesktopHidden
+            _ = preferences.menuBarIcon
         } onChange: {
             Task { @MainActor [weak self] in
                 self?.update()
